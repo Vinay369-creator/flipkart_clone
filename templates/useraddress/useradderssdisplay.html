@@ -1,0 +1,81 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block title %}
+<title>Document</title>
+{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/useraddressdisplay.css'  %}">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+   {% endblock %}
+  
+
+ {% block div_block  %}
+ {% endblock %}
+ 
+ {% block body_block %}
+
+   
+
+
+    <div class="container mt-4">
+
+         <form action="" method='POST'>
+        {% csrf_token %}
+        <input type="submit"  name='btn' value="+ enter new address" placeholder='add new ' class='add-btn'>
+    </form>
+{% for add in useradd %}
+    <div class="address-card">
+        <div class="d-flex justify-content-between">
+            <div>
+                <span class="address-type">
+                   {{add.address_type}}
+                </span>
+
+                <h5 class="mt-3">
+                    {{ add.name }}
+                    <span class="ms-3">{{add.mobile}}</span>
+                </h5>
+
+                <p class="address-text">
+                    {{add.address}} ,
+                    {{ add.locality}},
+                     {{add.city}} ,
+                     {{add.state}} 
+                    - <strong>{{ add.pincode }}</strong>
+                </p>
+               
+            </div>
+            <div class="dropdown">
+                <form action="" method="POST">
+                    {% csrf_token  %}
+
+                <button class="menu-btn"
+                        data-bs-toggle="dropdown">
+                    ⋮
+                </button>
+                   
+        
+                <ul class="dropdown-menu">
+                    <li>
+                        
+                        <button type='submit' name='spcbtn' value='Edit_{{add.pk}}'  class="dropdown-item"> Edit </button>
+                    </li>
+                    <li>
+                        <button type='submit' name='spcbtn' value='Delete_{{add.pk}}' class="dropdown-item">  Delete</button>
+                    </li>
+                </ul>
+            </div>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+    
+{% endblock %}

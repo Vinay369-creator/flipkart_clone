@@ -1,0 +1,102 @@
+{% extends 'home.html' %}
+{% load static %}
+{% load customfilters %}
+
+ {% block title %}
+    <title>cart</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/cart.css' %}">
+    {% endblock %}
+
+{% block div_block %}
+{% endblock %}
+
+
+{% block body_block %}
+<div class="cart-container">
+    <!-- Left Section -->
+    <div class="cart-items">
+        {% if usercartlist %}
+        {% for usercart in usercartlist %}
+        <a href="{% url 'app:disprod' usercart.user_product.title %}" style='text-decoration: none;'>
+        <div class="cart-item">
+            <div class="product-image">
+                <img src="{{usercart.user_product.photo.url}}" alt="">
+            </div>
+            <div class="product-details">
+                <h3 style='color: black;'>{{usercart.user_product.title}}</h3>
+                <p class="rating">⭐⭐⭐⭐☆ 3.7 (197)</p>
+                <div class="price">
+                    <span class="discount">57% Off</span>
+                    <del>{{usercart.user_product.price|add:150}}</del>
+                    <span class="final-price"style='color: black;' >{{usercart.user_product.price}}</span>
+                </div>
+                <p style='color: black;'>Delivery by Jun 12, Fri</p>
+                <div class="quantity-box">
+                    <button>-</button>
+                    <span>2</span>
+                    <button>+</button>
+                </div>
+            </div>
+        </div>
+        <div class="cart-actions">
+            <button>Save For Later</button>
+           <a href="{% url 'app:cardremove' usercart.user_product.title %}" style='color: black; text-decoration: none;'><b>Remove</b></a>
+            <a href="{% url 'app:change_add_address' usercart.user_product.pk  %}" style='text-decoration: none; color: black;'><b>Buy This Now</b></a>
+        </div>
+        </a>
+        {% endfor %}
+        {% else %}
+            <h1>your cart is empty </h1>
+        {% endif %}
+    </div>
+
+    <!-- Right Section -->
+    <div class="price-details" style='width: 400px;'>
+        <h3>PRICE DETAILS</h3>
+        <div class="roww">
+            <span>Price</span>
+            <span>{{totalprice}}</span>
+        </div>
+
+        <div class="roww">
+            <span>Discount</span>
+            {% if totalprice %}
+            <span class="green">{{totalprice|adiscount}}</span>
+            {% endif %}
+        </div>
+        <div class="roww">
+            <span>Delivery Charges</span>
+             {% if totalprice %}
+            <span>₹84</span>
+             {% else  %}
+             <span>₹00</span>
+             {% endif %}
+        </div>
+        <hr>
+        <div class="roww total">
+            <span>Total Amount</span>
+             {% if totalprice %}
+            <span>₹{{totalprice|final}}</span>
+            {% else  %}
+             <span>₹00</span>
+
+             {% endif %}
+        </div>
+
+        <div class="save-box">
+             {% if totalprice %}
+            You will save ₹{{totalprice|savings}} on this order
+             {% endif %}
+        </div>
+
+        <a href="{% url 'app:change_add_address' %}" class="place-order" >
+            PLACE ORDER
+        </a>
+    </div>
+   
+</div>
+
+
+
+{% endblock %}

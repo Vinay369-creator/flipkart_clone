@@ -1,0 +1,76 @@
+{% extends 'index.html' %}
+{% load static  %}
+{% block title %}
+    <title>address </title>
+    {% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/address.css' %}">
+{% endblock %}
+
+
+{% block div_block %}
+{% endblock %}
+
+{% block body_block %}
+   <form method="POST" class="address-form">
+    {% csrf_token %}
+
+    <h1>{{form.errors}} </h1>
+    <div class="row">
+        <div class="field">
+            {{ form.name }}
+        </div>
+
+        <div class="field">
+            {{ form.mobile }}
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="field">
+            {{ form.pincode }}
+        </div>
+
+        <div class="field">
+            {{ form.locality }}
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="field full">
+            {{ form.address }}
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="field">
+            {{ form.city }}
+        </div>
+
+        <div class="field">
+            <label for="">State</label>
+            {{ form.state }}
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="field">
+            {{ form.landmark }}
+        </div>
+
+        <div class="field">
+            {{ form.alternative_mobile }}
+        </div>
+    </div>
+
+    <div class="address-type">
+        <label>Address Type</label>
+        {{ form.address_type }}
+    </div>
+
+    <button type="submit" class="save-btn">
+        SAVE
+    </button>
+</form>
+    {% endblock  %}

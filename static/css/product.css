@@ -1,0 +1,333 @@
+   * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f1f2f6;
+            font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: #212121;
+            padding: 20px;
+        }
+
+        /* Main container - Flipkart product page width */
+        .flipkart-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        /* Product grid layout (image left, details right) similar to FK */
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            padding: 24px 28px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        /* Left column: Image + badges */
+        .product-gallery {
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+        }
+
+        .main-image {
+            background: #fafafa;
+            border-radius: 20px;
+            padding: 32px 20px;
+            display: inline-block;
+            width: 100%;
+            border: 1px solid #eeeeee;
+        }
+
+        .phone-visual {
+            font-size: 5rem;
+            color: #2c3e66;
+            background: #eef2ff;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 40px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .phone-visual i {
+            font-size: 5rem;
+        }
+
+        .badge-row {
+            margin-top: 16px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: #eef2ff;
+            padding: 6px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #2874f0;
+        }
+
+        /* Right column: Product details */
+        .product-info {
+            flex: 1.8;
+            min-width: 320px;
+        }
+
+        .product-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #0a0a0a;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .sub-title {
+            font-size: 0.85rem;
+            color: #5f6368;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .rating-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 12px 0 16px 0;
+            background: #f8f9fc;
+            padding: 8px 14px;
+            border-radius: 40px;
+            width: fit-content;
+        }
+
+        .stars {
+            background: #388e3c;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 24px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .rating-count {
+            font-size: 0.8rem;
+            color: #5f6368;
+            font-weight: 500;
+        }
+
+        /* specs list exactly as in the screenshot */
+        .specs-list {
+            margin: 20px 0;
+            background: #fbfbfd;
+            border-radius: 16px;
+            padding: 8px 0;
+        }
+
+        .spec-row {
+            display: flex;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 0.9rem;
+        }
+
+        .spec-row:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            width: 140px;
+            flex-shrink: 0;
+            color: #5f6368;
+            font-weight: 500;
+        }
+
+        .spec-value {
+            color: #212121;
+            font-weight: 500;
+        }
+
+        .spec-value strong {
+            font-weight: 700;
+            color: #000;
+        }
+
+        .highlight-spec {
+            background: #fff7e8;
+            padding: 5px 10px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        /* Price section */
+        .price-section {
+            margin: 20px 0 16px 0;
+        }
+
+        .current-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #212121;
+            letter-spacing: -0.5px;
+        }
+
+        .current-price small {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .old-price {
+            font-size: 1rem;
+            color: #878787;
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+
+        .discount-percent {
+            font-size: 1rem;
+            color: #388e3c;
+            font-weight: 600;
+            margin-left: 8px;
+            background: #e9f5eb;
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+
+        /* Offer cards like Flipkart */
+        .offers-section {
+            background: #fef9e6;
+            border-radius: 14px;
+            padding: 12px 16px;
+            margin: 18px 0;
+        }
+
+        .offer-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+            margin: 8px 0;
+            color: #3e4152;
+        }
+
+        .offer-item i {
+            width: 22px;
+            color: #ff9f00;
+        }
+
+        .bank-offer {
+            font-weight: 700;
+            color: #212121;
+        }
+
+        /* Buttons section: Add to Compare + cart/buy? based on original but we add add to cart */
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+            margin: 20px 0 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-cart {
+            background: #ff9f00;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+        .btn-buy {
+            background: #fb641b;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-compare {
+            background: transparent;
+            border: 1px solid #c2c2c2;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #2874f0;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+
+        .btn-cart:hover, .btn-buy:hover {
+            transform: scale(0.98);
+            opacity: 0.92;
+        }
+
+        .btn-compare:hover {
+            background: #f1f3f6;
+            border-color: #2874f0;
+        }
+
+        hr {
+            margin: 16px 0;
+            border-color: #eee;
+        }
+
+        /* warranty / extra section */
+        .warranty-note {
+            font-size: 0.75rem;
+            color: #5f6368;
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Responsive */
+        @media (max-width: 760px) {
+            .product-grid {
+                flex-direction: column;
+                padding: 16px;
+            }
+            .spec-label {
+                width: 110px;
+            }
+            .product-title {
+                font-size: 1.3rem;
+            }
+        }

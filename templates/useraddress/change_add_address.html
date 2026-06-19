@@ -1,0 +1,241 @@
+{% extends 'index.html' %}
+{% load static %}
+{% load customfilters %}
+
+{% block title %}
+    <title>Order Summary</title>
+{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/change_add_address.css' %}">
+    {% endblock %}
+
+{% block div_block %}
+{% endblock %}
+
+{% block body_block %}
+<div class="container">
+
+    <!-- LEFT SIDE -->
+    <div class="left">
+
+        <!-- STEPS -->
+        <div class="steps">
+            <div class="step completed">
+                <div class="circle">✓</div>
+                <span>Address</span>
+            </div>
+
+            <div class="line active"></div>
+
+            <div class="step active">
+                <div class="circle">2</div>
+                <span>Order Summary</span>
+            </div>
+
+            <div class="line"></div>
+
+            <div class="step">
+                <div class="circle">3</div>
+                <span>Payment</span>
+            </div>
+        </div>
+
+        <!-- ADDRESS -->
+        <div class="card address-card">
+            {% if selectedadd %}
+            <div class="address-left">
+                <p class="title">Deliver to:</p>
+                <h4>{{selectedadd.name}}</h4>
+                <p>
+                    {{selectedadd.address}} ,
+                    {{ selectedadd.locality}},
+                     {{selectedadd.city}} ,
+                     {{selectedadd.state}} 
+                    - <strong>{{ selectedadd.pincode }}</strong>
+                </p>
+                <p>{{selectedadd.mobile}}</p>
+            </div>
+            <button class="change-btn" onclick="openDrawer()" style='width: 90px;'>
+            Change
+        </button>
+            {% else %}
+           <a href="{% url 'app:useraddressform' %}"> add new address</a>
+
+            {% endif %}
+        </div>
+
+        {% for pd in prodobj %}
+        <!-- PRODUCT -->
+        <div class="card product-card">
+            <div class="product-image">
+                <img src="{{pd.photo.url}}">
+                <select>
+                    <option>Qty: 1</option>
+                    <option>Qty: 2</option>
+                    <option>Qty: 3</option>
+                </select>
+            </div>
+            <div class="product-details">
+                <h4>
+                    {{pd.title}}
+                </h4>
+                <p class="variant">
+                </p>
+                <div class="rating-row">
+                    <span class="rating"><h4>{{pd.rating}} ★</h4></span>
+                    <span>(3,511)</span>
+                    <span class="assured">Assured</span>
+                </div>
+                <div class="price-row">
+                   <h4> <span class="discount">↓13%</span></h4>
+                   <h4 class="old-price">₹{{pd.price|increasediscount}}</h4>
+                   <h4> <span class="new-price">₹{{pd.price}}</span></h4>
+                </div>
+                <div class="delivery">
+                    🚚 EXPRESS Delivery by tomorrow
+             </div>
+            </div>
+        </div>
+        {% endfor %}
+
+
+        
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right">
+
+        <div class="price-card">
+
+            <h3>Price Details</h3>
+
+            <div class="row">
+                <span>MRP (Incl. of all taxes)</span>
+                <span>₹{{amount|increasediscount}}</span>
+            </div>
+
+            <div class="row">
+                <span>Shipping Charges</span>
+                <span>₹{{amount|shpping_charges}}</span>
+            </div>
+
+            <div class="row green">
+                <span>Discounts</span>
+                <span>₹{{amount|adiscount}}</span>
+            </div>
+
+            <hr>
+
+            <div class="row total">
+                <span>Total Amount</span>
+                <span>₹{{amount|final}}</span>
+            </div>
+            <div class="saving-box">
+                You'll save ₹{{amount|savings}} on this order!
+            </div>
+        </div>
+
+        <div class="continue-card">
+
+            <div>
+                <div class="final-price">₹{{amount|final}}</div>
+            </div>
+                <a href="{% url 'app:payment' %}"  class="continue-btn" style='text-decoration: none; color: white;'>
+                    Continue
+                </a>
+            
+        </div>
+    </div>
+</div>
+
+<!-- OVERLAY -->
+
+<div class="overlay" id="overlay"
+onclick="closeDrawer()"></div>
+
+<!-- ADDRESS DRAWER -->
+
+<div class="address-drawer" id="drawer">
+
+    <div class="drawer-header">
+        <h2>Select delivery address</h2>
+        <span class="close" onclick="closeDrawer()">
+            &times;
+        </span>
+    </div>
+
+    <div class="saved-header">
+        <h3>Saved addresses</h3>
+        <a href="{% url 'app:useraddressform'  %}" class="add-new">
+            <i class="fa fa-plus"></i> Add New
+        </a>
+    </div>
+
+    
+   
+    <div class="address-item">
+        <div class="address-left">
+            <i class="fa-solid fa-house"></i>
+            <div class="address-content">
+                <h4>
+                    {{selectedadd.name}}
+                    <span class="selected">
+                        Selected
+                    </span>
+                </h4>
+                <p>
+                    
+                   {{selectedadd.address}} ,
+                    {{ selectedadd.locality}},
+                     {{selectedadd.city}} ,
+                     {{selectedadd.state}} 
+                    - <strong>{{ selectedadd.pincode }}</strong>
+            </div>
+        </div>
+        <i class="fa-solid fa-ellipsis menu"></i>
+    </div>
+
+ {% for ua in alluseraddress %}
+ {% if propk %}
+<a href="{% url 'app:address_user_book' ua.pk propk %}" style='text-decoration: none; color: black;'>
+   {% else  %}
+    <a href="{% url 'app:address_user_book' ua.pk %}" style='text-decoration: none; color: black;'>
+        {% endif %}
+
+    <div class="address-item">
+        <div class="address-left">
+            <i class="fa-solid fa-house"></i>
+            <div class="address-content">
+
+                <h4>{{ua.name}}</h4>
+                   {{ua.address}} ,
+                    {{ ua.locality}},
+                     {{ua.city}} ,
+                     {{ua.state}} 
+                    - <strong>{{ ua.pincode }}</strong>
+            </div>
+        </div>
+        <i class="fa-solid fa-ellipsis menu"></i>
+    </div>
+</a>
+{% endfor %}
+
+
+</div>
+<script>
+
+function openDrawer(){
+    document.getElementById("drawer").classList.add("active");
+    document.getElementById("overlay").classList.add("active");
+}
+console.log('this is javasctipt')
+
+function closeDrawer(){
+    document.getElementById("drawer").classList.remove("active");
+    document.getElementById("overlay").classList.remove("active");
+}
+
+</script>
+
+{% endblock %}

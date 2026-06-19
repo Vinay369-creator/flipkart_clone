@@ -1,0 +1,56 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block title %}
+<title>search items</title>
+{% endblock %}
+
+{% block css %}
+   <link rel="stylesheet" href="{% static 'css/search_items.css' %}">
+{% endblock %}
+
+{% block div_block %}
+{% endblock %}
+
+{% block body_block %}
+
+{% for pr in prochoice %}
+<a href="{% url 'app:disprod' pr.title %}" style='text-decoration: none; color: black;'>
+ <div class="products-container">
+    <div class="product-card">
+        <div class="product-image">
+            <img src="{{pr.photo.url}}" alt="">
+            <div class="compare">
+                <!-- <input type="checkbox"> -->
+                <!-- <span>Add to Compare</span> -->
+            </div>
+        </div>
+        <div class="product-details">
+            <h4>{{pr.description}}</h4>
+            <div class="rating-row">
+                <span class="rating">{{pr.rating}} ★</span>
+                <span class="review">68 Ratings & 4 Reviews</span>
+            </div>
+            <!-- <ul>
+                <li>processor </li>
+                <li>i.ram </li>
+                <li>i.os </li>
+                <li> i.storage </li>
+                <li>i.warranty </li>
+            </ul> -->
+        </div>
+        <div class="product-price">
+            <h1 style='color: black;'>₹ {{pr.price}} </h1>
+
+            <div class="offer-row">
+                <span class="old-price" style='color: black;'>₹ {{pr.price|add:50}} </span>
+                <span class="discount">19% off</span>
+            </div>
+            <!-- <p class="stock">Only few left</p> -->
+        </div>
+    </div>
+</div>
+</a>
+{% endfor %}
+
+{% endblock %}

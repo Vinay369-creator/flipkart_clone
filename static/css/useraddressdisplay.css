@@ -1,0 +1,62 @@
+ .address-card{
+    background:#fff;
+    border:1px solid #e0e0e0;
+    padding:24px 30px;
+    margin-bottom:15px;
+    margin-top: 20px;
+}
+
+.address-type{
+    background:#f0f0f0;
+    color:#878787;
+    font-size:12px;
+    font-weight:600;
+    padding:6px 12px;
+    border-radius:3px;
+     list-style:none;
+    padding:0;
+     display:inline-block;
+    margin-right:30px;
+
+
+}
+
+.address-text{
+    margin-top:15px;
+    font-size:18px;
+    line-height:1.8;
+    color:#212121;
+}
+
+.menu-btn{
+    border:none;
+    background:none;
+    font-size:30px;
+    color:#878787;
+    cursor:pointer;
+}
+
+.add-btn{
+    border:1px solid black;
+    width: 100%;
+    padding: 15px;
+    background-color: white;
+    
+}
+
+.address-type ul{
+    list-style:none;
+    padding:0;
+}
+
+.address-type li{
+    display:inline-block;
+    margin-right:30px;
+}
+
+.radio-option{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-right:25px;
+}

@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <link rel="stylesheet" href="{% static 'css/signup.css' %}">
+    
+
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="login-form">
+
+            <h2>Create Account</h2>
+
+            {% if messages %}
+                {% for m in messages %}
+                    <div class="messages">
+                        {{m}}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="field">
+                    <label>First Name</label>
+                    <input type="text" name="fname" value="{{fn}}">
+                </div>
+
+                <div class="field">
+                    <label>Last Name</label>
+                    <input type="text" name="lname" value="{{ln}}">
+                </div>
+
+                <div class="field">
+                    <label>Email</label>
+                    <input type="email" name="email" value="{{em}}">
+                </div>
+
+                <div class="field">
+                    <label>Mobile Number</label>
+                    <input type="text" name="mob" value="{{mo}}">
+                </div>
+
+                <div class="field">
+                    <label>Password</label>
+                    <input type="password" name="pas1" value="{{pas}}">
+                </div>
+
+                <div class="field">
+                    <label>Confirm Password</label>
+                    <input type="password" name="pas2" value="{{pas}}">
+                </div>
+
+                <div class="field">
+                    <label>OTP</label>
+                    <input type="text" name="otpp" id="otpval">
+                </div>
+
+                <div class="buttons">
+                    <input type="submit" name="btn" value="Send OTP">
+                   
+
+                    <span class="otp-message">
+                        {{msg}}
+                    </span>
+                </div>
+
+                <input type="submit" name="btn"  value="Register" class="register-btn" id="register" disabled >
+
+            </form>
+
+            <div class="user-link">
+                <h4>Already have an account?</h4>
+                <a href="{% url 'app:userlogin' %}">
+                    Login Here
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="{% static 'js/signup.js' %}"></script>
+
+</body>
+</html>

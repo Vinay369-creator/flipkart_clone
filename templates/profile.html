@@ -1,0 +1,73 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block title %}
+<title> profile </title>
+{% endblock %}
+ 
+
+{% block css %}
+
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock %}
+
+<style>
+    .cart-btn{
+     text-decoration:none;
+    background:#1075e2;
+    color:white;
+    padding:8px 18px;
+    border-radius:8px;
+    font-weight:600;
+    transition:0.3s;
+    margin-left: 350px;
+
+}
+</style>
+
+{% block div_block %}
+{% endblock %}
+
+{% block body_block %}
+  <div class="profile-container">
+
+    <div class="profile-card">
+
+        <div class="profile-header">
+            <i class="fas fa-user-circle profile-icon"></i>
+            <h2>My Profile</h2>
+        </div>
+
+        <div class="profile-info">
+            <div class="info-row">
+                <span class="label">First Name</span>
+                <span class="value">{{uso.firstname}}</span>
+            </div>
+
+            <div class="info-row">
+                <span class="label">Last Name</span>
+                <span class="value">{{uso.lastname}}</span>
+            </div>
+
+            <div class="info-row">
+                <span class="label">Mobile</span>
+                <span class="value">{{uso.mobile}}</span>
+            </div>
+
+            <div class="info-row">
+                <span class="label">Email</span>
+                <span class="value">{{uso.email}}</span>
+            </div>
+             <div class="info-row">
+                <a href="{% url 'app:useradderssdisplay' %}" style='text-decoration: none;color: black;' >Saved Address</a>
+            </div>
+        </div>
+
+        <div class="profile-actions">
+            <a href="{% url 'app:passwordupdate' %}" class="update-btn">
+                Update Password
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

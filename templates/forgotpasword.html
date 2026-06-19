@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>forgot Password</title>
+    <link rel="stylesheet" href="{% static 'css/updatepassword.css' %}">
+
+    <style>
+
+
+    </style>
+
+</head>
+<body>
+
+    <div class="password-card">
+
+        <h2>forgot Password</h2>
+        <form action="" method="POST">
+            {% csrf_token  %}
+
+             <div class="field">
+            <label for="mob">mobile </label>
+            <input type="text" name="mob" id="">
+             </div>
+
+              <div class="field">
+             <label for="pas">new password </label>
+            <input type="pas" name="pas" id="">
+              </div>
+
+           <button type="submit" class="update-btn">
+                change Password
+            </button>
+
+        </form>
+    </center>
+  
+    
+
+</body>
+</html>

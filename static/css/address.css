@@ -1,0 +1,49 @@
+.address-form{
+    width:700px;
+    margin:auto;
+    padding:30px;
+    background:#f1f3f6;
+}
+
+.row{
+    display:flex;
+    gap:15px;
+    margin-bottom:15px;
+}
+
+.field{
+    flex:1;
+}
+
+.full{
+    width:100%;
+}
+
+.address-form input,
+.address-form select,
+.address-form textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #d4d4d4;
+    font-size:15px;
+    box-sizing:border-box;
+}
+
+.address-form textarea{
+    resize:none;
+}
+
+.address-type{
+    margin-top:20px;
+    margin-bottom:20px;
+}
+
+.save-btn{
+    background:#2874f0;
+    color:white;
+    border:none;
+    padding:14px 50px;
+    font-size:15px;
+    cursor:pointer;
+    font-weight:600;
+}

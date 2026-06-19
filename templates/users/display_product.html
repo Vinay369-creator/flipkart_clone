@@ -1,0 +1,169 @@
+{% extends 'index.html' %}
+{% load static %}
+
+
+{% block title %}
+<title>Nokia 105 Classic - Flipkart Style Product Page</title>
+{% endblock %}    
+<
+  {% block css %}
+    <link rel="stylesheet" href="{% static 'css/product.css' %}"> 
+    {% endblock  %}
+
+   
+
+{% block div_block %}
+{% endblock %}
+
+{% block body_block %}
+
+{% for pd in products %}
+<div class="flipkart-container">
+    <div class="product-grid"> 
+        <div class="product-gallery">
+            <div class="main-image">
+                <div class="phone-visual">
+                    <!-- <i class="fas fa-phone-alt"></i> -->
+                     <img src="{{pd.photo.url}}" alt="">
+                </div>
+                <div class="badge-row">
+                    <span class="badge"><i class="fas fa-shield-alt"></i> 6 Month Warranty</span>
+                    <!-- <span class="badge"><i class="fas fa-bolt"></i> Without Charger</span> -->
+                </div>
+                <div style="margin-top: 16px; font-size: 0.75rem; color:#6c757d;">
+                    <!-- <i class="fas fa-box-open"></i> Without Charger in box -->
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Product information matching screenshot exactly -->
+        <div class="product-info">
+            <div class="product-title">
+               {{pd.description|truncatewords:8}}
+            </div>
+            <div class="sub-title">
+                <!-- <span><i class="fas fa-check-circle" style="color:#388e3c;"></i> Without Charger</span>
+                <span><i class="fas fa-sim-card"></i> Single Sim</span> -->
+            </div>
+
+            <!-- Ratings: 4 ★ 17,297 Ratings & 771 Reviews -->
+            <div class="rating-section">
+                <div class="stars">
+                    {{4}} <i class="fas fa-star"></i>
+                </div>
+                <div class="rating-count">
+                    17,297 Ratings & 771 Reviews
+                </div>
+                <div style="font-size:0.7rem; background:#eef2ff; padding:2px 8px; border-radius:20px;">
+                    <!-- <i class="fas fa-medal"></i> Top Seller -->
+                </div>
+            </div>
+
+            <!-- <div class="specs-list">
+                <div class="spec-row">
+                    <div class="spec-label">RAM | ROM</div>
+                    <div class="spec-value"><strong>32 MB RAM</strong> | <strong>32 MB ROM</strong></div>
+                </div>
+                <div class="spec-row">
+                    <div class="spec-label">Display</div>
+                    <div class="spec-value"><strong>4.5 cm (1.77 inch)</strong> Display</div>
+                </div>
+                <div class="spec-row">
+                    <div class="spec-label">Front Camera</div>
+                    <div class="spec-value"><strong>OMP Front Camera</strong></div>
+                </div>
+                <div class="spec-row">
+                    <div class="spec-label">Battery</div>
+                    <div class="spec-value"><strong>800 mAh</strong> Battery</div>
+                </div>
+                <div class="spec-row">
+                    <div class="spec-label">Processor</div>
+                    <div class="spec-value"><strong>SC6531E Processor</strong></div>
+                </div>
+                <div class="spec-row">
+                    <div class="spec-label">Warranty</div>
+                    <div class="spec-value"><strong>1 Month Company Domestic Warranty</strong> by Company Authorized Service Center.</div>
+                </div>
+            </div> -->
+
+            <div class="price-section">
+                <span class="current-price">
+                    <small>₹</small>{{pd.price}}
+                </span>
+                <span class="old-price">
+                    {{pd.price|add:150}}
+                </span>
+                <span class="discount-percent">
+                    23% off
+                </span>
+            </div>
+
+            <div class="offers-section">
+                <div class="offer-item">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span><span class="bank-offer">Upto ₹300 Off on Exchange</span> </span>
+                </div>
+                <div class="offer-item">
+                    <i class="fas fa-credit-card"></i>
+                    <span><span class="bank-offer">Bank Offer</span> 10% off on SBI Credit Card</span>
+                </div>
+                <div class="offer-item">
+                    <i class="fas fa-tag"></i>
+                    <span><span class="bank-offer">No Cost EMI</span> on select cards</span>
+                </div>
+            </div>
+
+               <div class="action-buttons">                
+                    {% if boolval %}
+                    <span style='color: white; text-decoration: none;background-color: green; border-radius: 7px; align-content: center;'> item added to cart</span>
+                    {% else %}
+                     <button class="btn-cart" id="addToCartBtn">
+                    <a href="{% url 'app:addcart' pd.title %}" style='color: white; text-decoration: none;'><i class="fas fa-shopping-cart"></i> ADD TO CART</a>    
+                </button> 
+                        {% endif %}                    
+                <a href="{% url 'app:change_add_address' pd.pk %}"  class="btn-buy" id="buyNowBtn" style='text-decoration: none;'>
+                    <i class="fas fa-bolt"></i> BUY NOW AT ₹{{pd.price}}
+                </a>
+               
+                <!-- <button class="btn-compare" id="compareBtn">
+                    <i class="fas fa-chart-simple"></i> Add to Compare
+                </button> -->
+            </div>
+
+            <div class="warranty-note">
+                <i class="fas fa-building"></i> Company Authorized Service Center | 1 Month Domestic Warranty
+            </div>
+            <hr>
+            <div style="font-size:0.7rem; color:#2874f0; margin-top: 6px;">
+                <i class="fas fa-truck"></i> Free delivery by Tomorrow | Check delivery date
+            </div>
+        </div>
+    </div>
+</div>
+<div id="toastMsg" style="position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) scale(0.9); background: #212121e6; backdrop-filter: blur(8px); color: white; padding: 12px 24px; border-radius: 40px; font-size: 0.85rem; font-weight: 500; z-index: 1000; opacity: 0; transition: 0.2s; pointer-events: none; font-family: 'Inter',sans-serif; box-shadow: 0 4px 14px rgba(0,0,0,0.3);">
+    <i class="fas fa-check-circle" style="margin-right: 10px;"></i> <span id="toastText">Added</span>
+</div>
+{% endfor %}
+
+
+
+
+<div class="summer-section">
+    <h2>home decor</h2>
+    <div class="product-row">
+
+        {% for p in prod2 %}
+        <div class="product-card">
+          <a href="{% url 'app:search' p.choice %}"> <img src="{{p.photo.url}}"></a>
+            <p>{{p.title}}</p>
+            <h4>Min. 30% Off</h4>
+        </div>
+
+{% endfor %}
+    </div>
+</div>
+
+
+
+
+{% endblock %}
